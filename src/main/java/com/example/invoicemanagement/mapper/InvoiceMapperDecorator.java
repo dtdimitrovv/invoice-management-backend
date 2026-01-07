@@ -36,21 +36,17 @@ public abstract class InvoiceMapperDecorator implements InvoiceMapper {
     public InvoiceResponse map(Invoice invoice) {
         InvoiceResponse mapped = this.delegate.map(invoice);
 
-        double totalPriceWithoutVatInBulgarianLev = mapped.getContents()
+        double totalPriceWithoutVatInEuro = mapped.getContents()
                 .stream()
                 .map(InvoiceContentResponse::totalPriceInBulgarianLev)
                 .reduce(0D, Double::sum);
-        mapped.setTotalPriceWithoutVatInBulgarianLev(totalPriceWithoutVatInBulgarianLev);
+        mapped.setTotalPriceWithoutVatInEuro(totalPriceWithoutVatInEuro);
 
-        double totalPriceWithVatInBulgarianLev = totalPriceWithoutVatInBulgarianLev * 1.2;
-        mapped.setTotalPriceWithVatInBulgarianLev(totalPriceWithVatInBulgarianLev);
-
-        double totalPriceWithVatInEuro = Math.round((totalPriceWithVatInBulgarianLev / DIVIDER_TO_EURO) * 100D) / 100D;
+        double totalPriceWithVatInEuro = totalPriceWithoutVatInEuro * 1.2;
         mapped.setTotalPriceWithVatInEuro(totalPriceWithVatInEuro);
 
-        mapped.setVatSumInBulgarianLev(totalPriceWithoutVatInBulgarianLev * 0.2);
+        mapped.setVatSumInEuro(totalPriceWithoutVatInEuro * 0.2);
 
-        mapped.setVerbalTotalPriceWithVatInBulgarianLev(NumberVerbalConverter.toWords(totalPriceWithVatInBulgarianLev, NumberVerbalConverter.Currency.BGN));
         mapped.setVerbalTotalPriceWithVatInEuro(NumberVerbalConverter.toWords(totalPriceWithVatInEuro, NumberVerbalConverter.Currency.EUR));
 
         return mapped;

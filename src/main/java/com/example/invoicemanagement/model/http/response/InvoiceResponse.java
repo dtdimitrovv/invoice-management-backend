@@ -17,10 +17,8 @@ public class InvoiceResponse {
     private CompanyResponse client;
     private String reasonForSkippingVat;
     private List<InvoiceContentResponse> contents;
-    private double totalPriceWithoutVatInBulgarianLev;
-    private double totalPriceWithVatInBulgarianLev;
+    private double totalPriceWithoutVatInEuro;
     private double totalPriceWithVatInEuro;
-    private double vatSumInBulgarianLev;
-    private String verbalTotalPriceWithVatInBulgarianLev;
+    private double vatSumInEuro;
     private String verbalTotalPriceWithVatInEuro;
 }
