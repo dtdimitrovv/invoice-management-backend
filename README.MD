@@ -1,0 +1,1 @@
+You might need to add **-Duser.timezone=Europe/Kyiv** as a VM option
