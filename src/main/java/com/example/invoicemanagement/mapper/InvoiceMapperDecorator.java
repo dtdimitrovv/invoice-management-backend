@@ -42,7 +42,7 @@ public abstract class InvoiceMapperDecorator implements InvoiceMapper {
                 .reduce(0D, Double::sum);
         mapped.setTotalPriceWithoutVatInEuro(totalPriceWithoutVatInEuro);
 
-        double totalPriceWithVatInEuro = totalPriceWithoutVatInEuro * 1.2;
+        double totalPriceWithVatInEuro =  Math.round(totalPriceWithoutVatInEuro * 1.2 * 100) / 100.0;
         mapped.setTotalPriceWithVatInEuro(totalPriceWithVatInEuro);
 
         mapped.setVatSumInEuro(totalPriceWithoutVatInEuro * 0.2);
