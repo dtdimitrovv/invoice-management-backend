@@ -17,6 +17,6 @@ public interface InvoiceContentMapper {
 
     List<InvoiceContent>map(List<InvoiceContentOperationRequest>invoiceContentOperationRequests);
 
-    @Mapping(target = "totalPriceInBulgarianLev",expression = "java(invoiceContent.getQuantity() * (invoiceContent.getUnitPrice() * (1- invoiceContent.getDiscount() / 100)))")
+    @Mapping(target = "totalPriceInEuro",expression = "java(invoiceContent.getQuantity() * (invoiceContent.getUnitPrice() * (1- invoiceContent.getDiscount() / 100)))")
     InvoiceContentResponse map(InvoiceContent invoiceContent);
 }

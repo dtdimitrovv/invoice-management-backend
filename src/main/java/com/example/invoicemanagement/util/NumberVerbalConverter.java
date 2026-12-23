@@ -4,10 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 public final class NumberVerbalConverter {
-    public enum Currency {
-        BGN, EUR
-    }
-
     private static final int MALE = 1;
     private static final int FEMALE = 0;
 
@@ -62,7 +58,7 @@ public final class NumberVerbalConverter {
         }
     }
 
-    public static String toWords(double inputNumber, Currency currency) {
+    public static String toWords(double inputNumber) {
         String number = String.valueOf(inputNumber);
         if (number.isEmpty()) {
             throw new IllegalArgumentException("Invalid number");
@@ -105,22 +101,13 @@ public final class NumberVerbalConverter {
             }
         }
 
-        boolean isPlural = !intPart.endsWith("1") || intPart.endsWith("11");
         boolean isFractionPlural = !fracPart.endsWith("1") || fracPart.endsWith("11");
 
-        if (currency == Currency.BGN) {
-            result += " " + (isPlural ? "лева" : "лев");
-        } else {
-            result += " евро";
-        }
+        result += " евро";
 
         if (!fracPart.equals("00")) {
             result += " и " + convertTriad(fracPart, FEMALE);
-            if (currency == Currency.BGN) {
-                result += " " + (isFractionPlural ? "стотинки" : "стотинка");
-            } else {
-                result += " " + (isFractionPlural ? "евроцента" : "евроцент");
-            }
+            result += " " + (isFractionPlural ? "евроцента" : "евроцент");
         }
 
         return result.replaceAll("\\s{2,}", " ").trim();
