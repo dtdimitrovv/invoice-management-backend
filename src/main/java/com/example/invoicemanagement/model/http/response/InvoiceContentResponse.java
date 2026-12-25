@@ -5,6 +5,6 @@ public record InvoiceContentResponse(
         double unitPrice,
         int quantity,
         double discount,
-        double totalPriceInBulgarianLev
+        double totalPriceInEuro
 ) {
 }

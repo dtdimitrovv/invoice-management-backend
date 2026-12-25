@@ -12,8 +12,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 
 public abstract class InvoiceMapperDecorator implements InvoiceMapper {
-    private static final double DIVIDER_TO_EURO = 1.95583;
-
     @Autowired
     @Qualifier("delegate")
     private InvoiceMapper delegate;
@@ -38,7 +36,7 @@ public abstract class InvoiceMapperDecorator implements InvoiceMapper {
 
         double totalPriceWithoutVatInEuro = mapped.getContents()
                 .stream()
-                .map(InvoiceContentResponse::totalPriceInBulgarianLev)
+                .map(InvoiceContentResponse::totalPriceInEuro)
                 .reduce(0D, Double::sum);
         mapped.setTotalPriceWithoutVatInEuro(totalPriceWithoutVatInEuro);
 
@@ -47,7 +45,7 @@ public abstract class InvoiceMapperDecorator implements InvoiceMapper {
 
         mapped.setVatSumInEuro(totalPriceWithoutVatInEuro * 0.2);
 
-        mapped.setVerbalTotalPriceWithVatInEuro(NumberVerbalConverter.toWords(totalPriceWithVatInEuro, NumberVerbalConverter.Currency.EUR));
+        mapped.setVerbalTotalPriceWithVatInEuro(NumberVerbalConverter.toWords(totalPriceWithVatInEuro));
 
         return mapped;
     }
